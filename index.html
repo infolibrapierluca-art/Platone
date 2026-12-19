@@ -2,21 +2,45 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>La Caverna</title>
-<meta name="claude:search" content="Gioco action platform 2D ispirato al mito della caverna di Platone, con cinque livelli che seguono le fasi del mito, immagini simboliche e musica generata nel browser. Si salta tra le piattaforme, si lancia luce contro le ombre e si raggiunge il sole. Ricorda un arcade a scorrimento.">
+<meta name="claude:search" content="Gioco action platform 2D ispirato al mito della caverna di Platone, con cinque livelli che seguono le fasi del mito, grafica in stile vasi greci e templi dorici, e musica generata nel browser. Si salta tra le piattaforme, si lancia luce contro le ombre e si raggiunge il sole. Giocabile anche da telefono con pulsanti a schermo.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap">
 <style>
-  html,body{margin:0;height:100%;background:#050406;overflow:hidden}
+  html,body{margin:0;height:100%;background:#050406;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
   body{display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;color:#f4e6c4}
-  canvas{width:min(100vw,calc(100vh*960/512));height:auto;aspect-ratio:960/512;display:block;background:#000}
+  #stage{position:relative;width:min(100vw,calc(100vh*960/512));aspect-ratio:960/512;background:#000}
+  #stage canvas{width:100%;height:100%;display:block}
+  #touch{position:absolute;inset:0;display:none;pointer-events:none}
+  #touch button{position:absolute;pointer-events:auto;touch-action:none;width:15vmin;height:15vmin;min-width:58px;min-height:58px;max-width:92px;max-height:92px;border-radius:50%;border:2px solid rgba(242,193,78,.75);background:rgba(20,12,6,.45);color:#f2c14e;font:600 26px Georgia,serif;line-height:1;padding:0;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+  #touch button:active{background:rgba(242,193,78,.35)}
+  #bl{left:3vmin;bottom:3vmin}
+  #br{left:calc(3vmin + 17vmin);bottom:3vmin}
+  #bj{right:3vmin;bottom:3vmin}
+  #bs{right:calc(3vmin + 17vmin);bottom:3vmin}
+  #bmain{right:3vmin;top:3vmin;width:11vmin;height:11vmin;min-width:46px;min-height:46px;font-size:20px}
   #hint{position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;opacity:.55;pointer-events:none}
+  #rotate{display:none;position:fixed;inset:0;background:#050406;color:#f4e6c4;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;font-size:18px}
+  @media (pointer:coarse){ #touch{display:block} #hint{display:none} }
+  @media (pointer:coarse) and (orientation:portrait){ #rotate{display:flex} #stage{display:none} }
 </style>
 </head>
 <body>
-<canvas id="c" width="960" height="512"></canvas>
+<div id="stage">
+  <canvas id="c" width="960" height="512"></canvas>
+  <div id="touch">
+    <button id="bl" data-t="l" aria-label="Sinistra">◀</button>
+    <button id="br" data-t="r" aria-label="Destra">▶</button>
+    <button id="bj" data-t="j" aria-label="Salta">▲</button>
+    <button id="bs" data-t="s" aria-label="Lancia luce">✦</button>
+    <button id="bmain" data-t="m" aria-label="Avanti o pausa">▶</button>
+  </div>
+</div>
 <div id="hint">← → muovi · ↑ / Spazio salta · J / X / Z lancia luce · Invio avanti · Esc pausa</div>
+<div id="rotate">Ruota il telefono in orizzontale per giocare a La Caverna.</div>
 <script src="levels.js"></script>
 <script src="music.js"></script>
+<script src="art.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
