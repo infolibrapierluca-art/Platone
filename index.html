@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Caverna</title>
+<meta name="claude:search" content="Gioco action platform 2D ispirato al mito della caverna di Platone, con cinque livelli che seguono le fasi del mito, immagini simboliche e musica generata nel browser. Si salta tra le piattaforme, si lancia luce contro le ombre e si raggiunge il sole. Ricorda un arcade a scorrimento.">
+<style>
+  html,body{margin:0;height:100%;background:#050406;overflow:hidden}
+  body{display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;color:#f4e6c4}
+  canvas{width:min(100vw,calc(100vh*960/512));height:auto;aspect-ratio:960/512;display:block;background:#000}
+  #hint{position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:12px;opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="512"></canvas>
+<div id="hint">← → muovi · ↑ / Spazio salta · J / X / Z lancia luce · Invio avanti · Esc pausa</div>
+<script src="levels.js"></script>
+<script src="music.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
